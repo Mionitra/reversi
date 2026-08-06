@@ -1,0 +1,153 @@
+[gd_scene load_steps=3 format=3 uid="uid://237lauadgh3y"]
+
+[ext_resource type="Script" uid="uid://dnsgsvmxg30nn" path="res://scripts/main_menu.gd" id="1_yqorp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ukcvp"]
+bg_color = Color(0.101960786, 0.2784314, 0.16470589, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yqorp")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.101960786, 0.2784314, 0.16470589, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -37.0
+offset_right = 20.0
+offset_bottom = 37.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="TitleLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9019608, 0.78431374, 1)
+theme_override_font_sizes/font_size = 72
+text = "REVERSI"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65882355, 0.77254903, 0.627451, 1)
+theme_override_font_sizes/font_size = 18
+text = "Le grand classique"
+horizontal_alignment = 1
+
+[node name="StartButton" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(220, 55)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "JOUER"
+
+[node name="InstructionsButton" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(220, 55)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Instructions"
+
+[node name="InstructionsOverlay" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DarkBg" type="ColorRect" parent="InstructionsOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.007843138, 0.007843138, 0.007843138, 0.70980394)
+
+[node name="Panel" type="PanelContainer" parent="InstructionsOverlay"]
+custom_minimum_size = Vector2(680, 520)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ukcvp")
+
+[node name="MarginContainer" type="MarginContainer" parent="InstructionsOverlay/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="InstructionsOverlay/Panel/MarginContainer"]
+layout_mode = 2
+
+[node name="TopRow" type="HBoxContainer" parent="InstructionsOverlay/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="InstructionsOverlay/Panel/MarginContainer/VBoxContainer/TopRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9019608, 0.78431374, 1)
+theme_override_font_sizes/font_size = 24
+text = "Instructions"
+
+[node name="LangRow" type="HBoxContainer" parent="InstructionsOverlay/Panel/MarginContainer/VBoxContainer/TopRow"]
+layout_mode = 2
+alignment = 2
+
+[node name="FRButton" type="Button" parent="InstructionsOverlay/Panel/MarginContainer/VBoxContainer/TopRow/LangRow"]
+custom_minimum_size = Vector2(50, 32)
+layout_mode = 2
+text = "FR"
+
+[node name="ENButton" type="Button" parent="InstructionsOverlay/Panel/MarginContainer/VBoxContainer/TopRow/LangRow"]
+custom_minimum_size = Vector2(50, 32)
+layout_mode = 2
+text = "EN"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="InstructionsOverlay/Panel/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 380)
+layout_mode = 2
+
+[node name="ContentLabel" type="Label" parent="InstructionsOverlay/Panel/MarginContainer/VBoxContainer/ScrollContainer"]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.9607843, 0.9137255, 1)
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+
+[node name="CloseButton" type="Button" parent="InstructionsOverlay/Panel/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(140, 40)
+layout_mode = 2
+text = "X Fermer"

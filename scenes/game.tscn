@@ -1,0 +1,280 @@
+[gd_scene load_steps=7 format=3 uid="uid://cxrra5hghoge4"]
+
+[ext_resource type="Script" uid="uid://d3jlwomx40pc" path="res://scripts/game.gd" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://bqymysvu2lqt6" path="res://scenes/piece.tscn" id="2_yqjtg"]
+[ext_resource type="AudioStream" uid="uid://bcr777k685tby" path="res://audio/flip.mp3" id="3_lnu2h"]
+[ext_resource type="Script" uid="uid://ckljc8177tcym" path="res://scenes/pause_menu.gd" id="4_lbhrr"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lnu2h"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lbhrr"]
+bg_color = Color(0.101960786, 0.2784314, 0.16470589, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_uwrxv")
+
+[node name="Board" type="Node2D" parent="."]
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="TurnBox" type="PanelContainer" parent="UI"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -58.5
+offset_top = 10.0
+offset_right = 58.5
+offset_bottom = 50.0
+grow_horizontal = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_lnu2h")
+
+[node name="TurnLabel" type="Label" parent="UI/TurnBox"]
+layout_mode = 2
+text = "BLAK'S TURN"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI"]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 50.0
+offset_bottom = 60.0
+
+[node name="WhiteScoreLabel" type="Label" parent="UI/VBoxContainer"]
+layout_mode = 2
+
+[node name="BlackScoreLabel" type="Label" parent="UI/VBoxContainer"]
+layout_mode = 2
+
+[node name="PauseMenu" type="Control" parent="UI"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("4_lbhrr")
+
+[node name="Overlay" type="ColorRect" parent="UI/PauseMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.12156863, 0.2784314, 0.1254902, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/PauseMenu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -116.0
+offset_top = -171.5
+offset_right = 116.0
+offset_bottom = 171.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 15
+
+[node name="Title" type="Label" parent="UI/PauseMenu/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/paragraph_spacing = 3
+theme_override_font_sizes/font_size = 60
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="UI/PauseMenu/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Resume"
+
+[node name="RestartButton" type="Button" parent="UI/PauseMenu/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Restart"
+
+[node name="QuitButton" type="Button" parent="UI/PauseMenu/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Quit Game"
+
+[node name="InstructionsButton" type="Button" parent="UI/PauseMenu/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Instructions"
+
+[node name="InstructionsOverlay" type="Control" parent="UI/PauseMenu"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DarkBg" type="ColorRect" parent="UI/PauseMenu/InstructionsOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.007843138, 0.007843138, 0.007843138, 0.70980394)
+
+[node name="Panel" type="PanelContainer" parent="UI/PauseMenu/InstructionsOverlay"]
+custom_minimum_size = Vector2(680, 520)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lbhrr")
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/PauseMenu/InstructionsOverlay/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/PauseMenu/InstructionsOverlay/Panel/MarginContainer"]
+layout_mode = 2
+
+[node name="TopRow" type="HBoxContainer" parent="UI/PauseMenu/InstructionsOverlay/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="UI/PauseMenu/InstructionsOverlay/Panel/MarginContainer/VBoxContainer/TopRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9607843, 0.9019608, 0.78431374, 1)
+theme_override_font_sizes/font_size = 24
+text = "Instructions"
+
+[node name="LangRow" type="HBoxContainer" parent="UI/PauseMenu/InstructionsOverlay/Panel/MarginContainer/VBoxContainer/TopRow"]
+layout_mode = 2
+alignment = 2
+
+[node name="FRButton" type="Button" parent="UI/PauseMenu/InstructionsOverlay/Panel/MarginContainer/VBoxContainer/TopRow/LangRow"]
+custom_minimum_size = Vector2(50, 32)
+layout_mode = 2
+text = "FR"
+
+[node name="ENButton" type="Button" parent="UI/PauseMenu/InstructionsOverlay/Panel/MarginContainer/VBoxContainer/TopRow/LangRow"]
+custom_minimum_size = Vector2(50, 32)
+layout_mode = 2
+text = "EN"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="UI/PauseMenu/InstructionsOverlay/Panel/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 380)
+layout_mode = 2
+
+[node name="ContentLabel" type="Label" parent="UI/PauseMenu/InstructionsOverlay/Panel/MarginContainer/VBoxContainer/ScrollContainer"]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.9607843, 0.9137255, 1)
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+
+[node name="CloseButton" type="Button" parent="UI/PauseMenu/InstructionsOverlay/Panel/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(140, 40)
+layout_mode = 2
+text = "X Fermer"
+
+[node name="MenuButton" type="Button" parent="UI"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -72.0
+offset_top = 10.0
+offset_right = -22.0
+offset_bottom = 73.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 40
+text = "☰"
+
+[node name="GameOverOverlay" type="ColorRect" parent="UI"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.10291963, 0.2966958, 0.10115159, 0.74509805)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/GameOverOverlay"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -25.0
+offset_right = 20.0
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="ResultLabel" type="Label" parent="UI/GameOverOverlay/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+text = "Black wins!"
+
+[node name="ScoreLabel" type="Label" parent="UI/GameOverOverlay/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "22 - 10"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="UI/GameOverOverlay/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/icon_normal_color = Color(0.20784314, 0.33333334, 0.42352942, 1)
+theme_override_font_sizes/font_size = 30
+text = "Restart"
+
+[node name="QuitButton" type="Button" parent="UI/GameOverOverlay/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Quit"
+
+[node name="Pieces" parent="." instance=ExtResource("2_yqjtg")]
+
+[node name="FlipSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_lnu2h")
+
+[node name="Hints" type="Node2D" parent="."]
+
+[connection signal="pressed" from="UI/PauseMenu/VBoxContainer/ResumeButton" to="." method="on_resume"]
+[connection signal="pressed" from="UI/PauseMenu/VBoxContainer/RestartButton" to="." method="on_restart"]
+[connection signal="pressed" from="UI/PauseMenu/VBoxContainer/QuitButton" to="." method="on_quit"]
+[connection signal="pressed" from="UI/PauseMenu/VBoxContainer/InstructionsButton" to="." method="on_quit"]
+[connection signal="pressed" from="UI/GameOverOverlay/VBoxContainer/RestartButton" to="." method="on_restart"]
+[connection signal="pressed" from="UI/GameOverOverlay/VBoxContainer/QuitButton" to="." method="on_quit"]
